@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Links das Salas — Branta International School</title>
+
+  <style>
+    :root{
+      --azul-escuro: #0b3d91; /* azul escuro da escola */
+      --vermelho: #c8102e;    /* vermelho da escola */
+      --fundo: #f5f7fb;
+      --card-bg: #ffffff;
+      --texto: #111827;
+    }
+
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--fundo),#ffffff);
+      color:var(--texto);
+      padding:28px;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .brand {
+      width:64px;height:64px;border-radius:8px;
+      background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--vermelho) 100%);
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(11,61,145,0.12);
+    }
+
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:#374151;font-size:14px}
+
+    main{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card-bg);
+      padding:14px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      display:flex;flex-direction:column;gap:10px;
+      border-left:4px solid var(--azul-escuro);
+    }
+
+    .card .title{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;
+    }
+
+    .title h2{font-size:16px;margin:0}
+    .link-preview{
+      font-size:13px;color:#1f2937;word-break:break-all;
+      background:#f8fafc;padding:8px;border-radius:6px;border:1px dashed #e6eefc;
+    }
+
+    .actions{
+      display:flex;gap:8px;margin-top:6px;
+    }
+
+    .btn{
+      border:0;padding:8px 12px;border-radius:8px;font-weight:600;
+      cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+      transition:transform .06s ease, box-shadow .06s ease;
+      user-select:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:focus{outline:3px solid rgba(11,61,145,0.12)}
+
+    .btn-open{
+      background:linear-gradient(90deg,var(--azul-escuro),#144aa8);
+      color:white;
+      box-shadow:0 6px 16px rgba(11,61,145,0.12);
+    }
+
+    .btn-copy{
+      background:transparent;
+      color:var(--azul-escuro);
+      border:1px solid rgba(11,61,145,0.12);
+    }
+
+    .btn-copy.copied{
+      background:var(--vermelho);color:white;border-color:transparent;
+    }
+
+    footer{margin-top:20px;color:#6b7280;font-size:13px}
+
+    /* Toast */
+    #toast{
+      position:fixed;right:20px;bottom:20px;background:#111827;color:white;padding:10px 14px;border-radius:10px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.35);display:none;align-items:center;gap:10px;font-weight:600;
+    }
+
+    @media (max-width:420px){
+      body{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-hidden="true">B</div>
+    <div>
+      <h1>Links das Salas — Branta International School</h1>
+      <p class="lead">Clique em <strong>Abrir</strong> para visualizar ou <strong>Copiar link</strong> para compartilhar a sala.</p>
+    </div>
+  </header>
+
+  <main id="cards">
+    <!-- Os cards serão gerados pelo JavaScript -->
+  </main>
+
+  <footer>
+    Links carregados do arquivo enviado por você. Se quiser que eu altere o texto dos botões ou cores, me diga.
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite">Copiado!</div>
+
+  <script>
+    // Lista de salas e links — peguei do arquivo que você enviou.
+    const salas = [
+      { nome: "Junior 1A", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/EoJ3tncmknFOuhVj045PsvkBQ6uNW_B_ZMXAPaDnQFIYfg?e=zDNl8T" },
+      { nome: "Junior 1B", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/EqOD53VdCsJHq7QboJ3QZPkBRNpTgDpF_FZYF7n1zyMIQA?e=czNFSX" },
+      { nome: "Junior 2A", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/Eh9s8t2wOf5BlcjayDVl5AQBkWVqx8UzZ7yKQTEgWnoagw?e=sS8dj4" },
+      { nome: "Junior 2B", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/EgPt2p2csoZNqAeWFMaxN28BJfn4b3Aa4wuoqnaZVGjsmg?e=5KAKj9" },
+      { nome: "Junior 3A", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/EgPU5v4apxdCrHjGwEpegVIBaJlNVVEtVumTo90mmiZUIQ?e=MA7MuZ" },
+      { nome: "Junior 3B", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/Ej4PKmQcWQxEm9GRUWiMK5QBKUSp2o9Pc--npMdlBy_0xg?e=9unnij" },
+      { nome: "Junior 4A", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/EigBs11sgP9DhD7Gb1PARDgBEz5hRLTTkkjXO-GFga2dOQ?e=Ty58a1" },
+      { nome: "Junior 4B", url: "https://brantag12-my.sharepoint.com/:f:/g/personal/ne_goncalves_branta_com_br/Ej9VSueENL1PijCcrnJKVbcBqj2ZqLj0pd_Zgd7JBpFeEQ?e=5qfyYk" }
+    ];
+
+    const container = document.getElementById('cards');
+
+    function createCard(sala){
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="title">
+          <h2>${escapeHtml(sala.nome)}</h2>
+        </div>
+        <div class="link-preview" title="Link da sala">${escapeHtml(sala.url)}</div>
+        <div class="actions">
+          <button class="btn btn-open" type="button" aria-label="Abrir ${escapeHtml(sala.nome)}">Abrir</button>
+          <button class="btn btn-copy" type="button" aria-label="Copiar link de ${escapeHtml(sala.nome)}">Copiar link</button>
+        </div>
+      `;
+
+      const btnOpen = card.querySelector('.btn-open');
+      const btnCopy = card.querySelector('.btn-copy');
+
+      btnOpen.addEventListener('click', () => {
+        window.open(sala.url, '_blank', 'noopener,noreferrer');
+      });
+
+      btnCopy.addEventListener('click', async () => {
+        try {
+          await copyToClipboard(sala.url);
+          showToast('Link copiado para a área de transferência');
+          btnCopy.classList.add('copied');
+          btnCopy.textContent = 'Copiado ✓';
+          setTimeout(() => {
+            btnCopy.classList.remove('copied');
+            btnCopy.textContent = 'Copiar link';
+          }, 2000);
+        } catch (err) {
+          // fallback: selecionar e instruir o usuário
+          try {
+            const range = document.createRange();
+            const preview = card.querySelector('.link-preview');
+            range.selectNodeContents(preview);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            showToast('Selecione e copie manualmente (Ctrl+C).');
+          } catch(e) {
+            showToast('Não foi possível copiar automaticamente.');
+          }
+        }
+      });
+
+      return card;
+    }
+
+    // monta os cards na página
+    salas.forEach(s => container.appendChild(createCard(s)));
+
+    // util: copiar para a area de transferencia com permissão
+    async function copyToClipboard(text){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      } else {
+        // fallback antigo
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (!ok) throw new Error('Copy failed');
+      }
+    }
+
+    // toast simples
+    function showToast(message){
+      const t = document.getElementById('toast');
+      t.textContent = message;
+      t.style.display = 'flex';
+      setTimeout(()=> t.style.opacity = '1', 10);
+      clearTimeout(t._hideTimeout);
+      t._hideTimeout = setTimeout(()=> {
+        t.style.opacity = '0';
+        setTimeout(()=> t.style.display = 'none', 300);
+      }, 1800);
+    }
+
+    // segurança: escapar HTML simples
+    function escapeHtml(str){
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+  </script>
+</body>
+</html>
